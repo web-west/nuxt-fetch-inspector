@@ -1,0 +1,47 @@
+{
+  "name": "nuxt-fetch-inspector",
+  "version": "1.0.0",
+  "description": "Nuxt module that intercepts all $fetch requests and logs them to browser DevTools — SSR + CSR, timeline, headers, IP detection",
+  "keywords": ["nuxt", "nuxt3", "nuxt4", "module", "fetch", "inspector", "debug", "logger"],
+  "license": "MIT",
+  "author": "Yurii Klimovych <web.west5@gmail.com>",
+  "homepage": "https://github.com/web-west/nuxt-fetch-inspector#readme",
+  "bugs": {
+    "url": "https://github.com/web-west/nuxt-fetch-inspector/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/web-west/nuxt-fetch-inspector.git"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/module.mjs",
+      "require": "./dist/module.cjs"
+    }
+  },
+  "main": "./dist/module.cjs",
+  "types": "./dist/types.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "nuxt-module-build build",
+    "dev": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "playground": "nuxi dev playground --port 3001",
+    "prepack": "npm run build",
+    "release": "npm run prepack && npm publish"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^3.11.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "^0.8.4",
+    "@nuxt/schema": "^3.11.0 || ^4.0.0",
+    "nuxt": "^3.11.0 || ^4.0.0",
+    "typescript": "^5.4.5"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.0.0 || ^4.0.0"
+  }
+}
